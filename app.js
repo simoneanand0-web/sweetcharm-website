@@ -6,20 +6,35 @@ const emptyState = document.querySelector("#empty-state");
 const grid = document.querySelector("#collection-grid");
 const dialog = document.querySelector("#board-dialog");
 const dialogGuide = document.querySelector("#dialog-guide");
-const dialogPinterest = document.querySelector("#dialog-pinterest");
+const dialogIdeas = document.querySelector("#dialog-ideas");
+const dialogBoard = document.querySelector("#dialog-board");
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 
 let activeFilter = "all";
 
+function searchTerms(text) {
+  const words = text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
+  return words.map((word) => {
+    if (word.length > 4 && word.endsWith("ies")) return word.slice(0, -3) + "y";
+    if (/(?:ss|sh|ch|x|z)es$/.test(word)) return word.slice(0, -2);
+    if (word.length > 3 && /[^sui]s$/.test(word)) return word.slice(0, -1);
+    return word;
+  });
+}
+
+const collectionSearch = cards.map((card) => ({
+  card,
+  words: searchTerms(`${card.dataset.search} ${card.textContent}`),
+}));
+
 function updateCollections() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const query = searchTerms(searchInput.value);
   let visibleCount = 0;
 
-  for (const card of cards) {
+  for (const { card, words } of collectionSearch) {
     const categoryMatches = activeFilter === "all" || card.dataset.category === activeFilter;
-    const searchable = `${card.dataset.search} ${card.innerText}`.toLocaleLowerCase();
-    const queryMatches = !query || searchable.includes(query);
+    const queryMatches = query.every((term) => words.some((word) => word.startsWith(term)));
     const visible = categoryMatches && queryMatches;
     card.hidden = !visible;
     if (visible) visibleCount += 1;
@@ -27,7 +42,7 @@ function updateCollections() {
 
   grid.hidden = visibleCount === 0;
   emptyState.hidden = visibleCount !== 0;
-  resultsNote.textContent = query || activeFilter !== "all"
+  resultsNote.textContent = query.length || activeFilter !== "all"
     ? `${visibleCount} ${visibleCount === 1 ? "collection" : "collections"} shown`
     : "";
 }
@@ -75,9 +90,14 @@ document.querySelectorAll(".card-open").forEach((button) => {
     } else {
       dialogGuide.removeAttribute("href");
     }
-    dialogPinterest.classList.toggle("dialog-secondary", Boolean(guide));
-    dialogPinterest.classList.toggle("button", !guide);
-    dialogPinterest.classList.toggle("button-dark", !guide);
+    dialogIdeas.replaceChildren(card.querySelector(".collection-ideas").content.cloneNode(true));
+    const boardUrl = card.dataset.boardUrl;
+    dialogBoard.hidden = !boardUrl;
+    if (boardUrl) {
+      dialogBoard.href = boardUrl;
+    } else {
+      dialogBoard.removeAttribute("href");
+    }
     dialogArt.className = `dialog-art ${[...art.classList].find((name) => name.startsWith("art-"))}`;
     dialogArt.innerHTML = `<span class="dialog-emoji">${art.querySelector(".art-figure").textContent}</span>`;
     dialog.showModal();
@@ -89,19 +109,22 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-menuButton.addEventListener("click", () => {
-  const expanded = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!expanded));
-  nav.classList.toggle("is-open", !expanded);
-});
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  nav.classList.toggle("is-open", open);
+}
 
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  nav.classList.remove("is-open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
+menuButton.addEventListener("click", () => setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true"));
+nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+  if (event.key === "/" && !dialog.open && !event.ctrlKey && !event.metaKey && !event.altKey
+      && !document.activeElement.matches("input, textarea, [contenteditable]")) {
     event.preventDefault();
     searchInput.focus();
   }
