@@ -1,6 +1,24 @@
 # Sweetcharm inspiration site
 
-A responsive, static collection gallery inspired by the public Pinterest profile screenshots. It includes searchable and filterable collections, collection detail dialogs, and links back to the profile. It does not take orders or claim to be an official Pinterest page.
+A responsive, static inspiration site with searchable collections and practical guides for gifts, room décor, and jewellery.
+
+## Link Pinterest Pins to Sweetcharm
+
+Once the changes are live, add the matching guide URL in the Pin's destination link field.
+
+| Pin title | Destination |
+| --- | --- |
+| 5 thoughtful gifts that feel personal | https://sweetcharm-website.vercel.app/guides/thoughtful-gifts/ |
+| 5 cosy room ideas for a small space | https://sweetcharm-website.vercel.app/guides/cosy-room-decor/ |
+| 5 ways to style everyday jewellery | https://sweetcharm-website.vercel.app/guides/everyday-jewellery/ |
+
+Open each destination on a phone before publishing its Pin. Use Pinterest's outbound clicks metric, where available, to compare which Pins send people to the site.
+
+## Guide images
+
+The three WebP files in `guides/images/` are panels from one image created with the built-in ImageGen tool.
+
+> Create one landscape editorial triptych photograph for Sweetcharm, a cosy lifestyle guides website. In three EXACTLY equal vertical panels edge-to-edge without gutters, no labels or text. LEFT third: rose and cream ribbon wrapped gift boxes and handwritten blank note on pink linen. CENTER third: warm inviting small room corner with table lamp, rust throw, book and leafy plant. RIGHT third: antique gold hoops, pendant and small ring arranged on lilac fabric. Precise boundaries at thirds, each panel fills its third to all edges with its own scene, focus centered vertically in each third. Tactile natural book-magazine photography, soft warm direct window light, carefully styled, rich muted burgundy, powder pink, warm cream and plum, no people, no logos, no letters, no watermark.
 
 ## Run locally in VS Code
 

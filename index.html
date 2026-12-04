@@ -5,24 +5,25 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fffaf6" />
-    <meta name="description" content="A curated collection of Sweetcharm's fashion, jewellery, decor, gift, and anime inspiration boards." />
+    <meta name="description" content="Find thoughtful gift ideas, cosy room décor, everyday jewellery guides, and more inspiration from Sweetcharm." />
     <title>Sweetcharm — ideas to keep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="guides/guides.css" />
     <script src="app.js" defer></script>
     <meta name="p:domain_verify" content="3765a875e446c090ff90760bcc758c59"/>
   </head>
   <body>
-    <a class="skip-link" href="#collections">Skip to collections</a>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Sweetcharm home"><span class="wordmark-flower">✿</span> sweetcharm</a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="guides/">Guides</a>
         <a href="#collections">Collections</a>
         <a href="#about">About</a>
       </nav>
-      <a class="header-link" href="https://www.pinterest.com/simsimtae979/" target="_blank" rel="noreferrer">Find me on Pinterest <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
@@ -31,27 +32,53 @@
         <div class="hero-copy">
           <p class="eyebrow"><span></span> A little inspiration, gathered</p>
           <h1 id="hero-title">Ideas to <em>keep.</em><br />Finds to love.</h1>
-          <p class="hero-intro">A happy corner for outfits, thoughtful gifts, pretty details, and the little things that make a space feel like yours.</p>
+          <p class="hero-intro">Find thoughtful gifts, cosy corners, and the jewellery details that make an everyday outfit feel like yours.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#collections">Explore collections <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="https://www.pinterest.com/simsimtae979/" target="_blank" rel="noreferrer">Visit Pinterest <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark guide-button" href="#featured-guides">Explore the guides</a>
+            <a class="text-link guide-home-link" href="#collections">Browse collections</a>
           </div>
-          <div class="hero-note"><span class="avatar-mark">s</span><span>Curated by <strong>Sweetcharm</strong></span><span class="note-dot">·</span><span>Style, home & more</span></div>
         </div>
-        <div class="hero-art" aria-label="A colorful collage representing Sweetcharm collections" role="img">
-          <div class="art-backdrop"></div>
-          <div class="hero-tile hero-tile-fashion"><span class="tile-label">STYLE NOTES</span><span class="tile-emoji">👗</span><span class="tile-caption">Wear what feels like you</span></div>
-          <div class="hero-tile hero-tile-jewels"><span class="tile-label">LITTLE DETAILS</span><span class="tile-emoji">✨</span><span class="tile-caption">A little golden glow</span></div>
-          <div class="hero-tile hero-tile-home"><span class="tile-label">HOME & HEART</span><span class="tile-emoji">🕯️</span><span class="tile-caption">Make room for cozy</span></div>
-          <div class="hero-sticker">made of<br /><strong>good ideas</strong> <span>♡</span></div>
-          <div class="hero-sparkle sparkle-one">✦</div><div class="hero-sparkle sparkle-two">✧</div>
+        <div class="guide-home-art" aria-hidden="true">
+          <img src="guides/images/cosy-room-decor.webp" width="724" height="724" alt="" fetchpriority="high" />
+          <img src="guides/images/thoughtful-gifts.webp" width="724" height="724" alt="" />
+          <img src="guides/images/everyday-jewellery.webp" width="724" height="724" alt="" />
         </div>
       </section>
 
-      <section class="intro-strip" aria-label="Collection highlights">
-        <p><span>01</span> Collect inspiration</p><i aria-hidden="true">✳</i>
-        <p><span>02</span> Find your next favorite</p><i aria-hidden="true">✳</i>
-        <p><span>03</span> Make it your own</p>
+      <section class="guide-feature" id="featured-guides" aria-labelledby="featured-title">
+        <h2 id="featured-title">Find an idea to try</h2>
+        <div class="guide-grid">
+          <article class="guide-tile">
+            <a href="guides/thoughtful-gifts/">
+              <img src="guides/images/thoughtful-gifts.webp" width="724" height="724" loading="lazy" alt="Ribbon-wrapped gifts and a handwritten card on rose linen" />
+              <div class="guide-tile-copy">
+                <p class="guide-label">Gifts</p>
+                <h3>5 thoughtful gifts that feel personal</h3>
+                <p>Make someone feel seen with a small gift built around something they already love.</p>
+              </div>
+            </a>
+          </article>
+          <article class="guide-tile">
+            <a href="guides/cosy-room-decor/">
+              <img src="guides/images/cosy-room-decor.webp" width="724" height="724" loading="lazy" alt="Warm table lamp, a book, and a rust throw in a cosy reading corner" />
+              <div class="guide-tile-copy">
+                <p class="guide-label">Home décor</p>
+                <h3>5 cosy room ideas for a small space</h3>
+                <p>Pick one corner, use what you already have, and make it somewhere you want to spend time.</p>
+              </div>
+            </a>
+          </article>
+          <article class="guide-tile">
+            <a href="guides/everyday-jewellery/">
+              <img src="guides/images/everyday-jewellery.webp" width="724" height="724" loading="lazy" alt="Gold hoops, a pendant necklace, and a ring on mauve fabric" />
+              <div class="guide-tile-copy">
+                <p class="guide-label">Jewellery</p>
+                <h3>5 ways to style everyday jewellery</h3>
+                <p>Give familiar pieces a fresh look with simple pairings you can put together in a few minutes.</p>
+              </div>
+            </a>
+          </article>
+        </div>
       </section>
 
       <section class="collections-section" id="collections" aria-labelledby="collections-title">
@@ -88,14 +115,14 @@
               <p class="card-desc">Colorful looks and graceful details for special moments.</p>
             </button>
           </article>
-          <article class="collection-card" data-category="jewellery" data-search="jewellery jewels earrings necklaces gold accessories sparkle">
+          <article class="collection-card" data-category="jewellery" data-guide="guides/everyday-jewellery/" data-search="jewellery jewels earrings necklaces gold accessories sparkle">
             <button class="card-open" type="button" data-board="Jewellery" aria-label="Open Jewellery collection">
               <div class="card-art art-jewellery"><span class="art-badge">THE FINISHING TOUCH</span><span class="art-figure">💎</span><span class="art-caption">little things<br />that shine</span><span class="art-scribble">✧</span></div>
               <div class="card-info"><div><p class="card-kicker">JEWELLERY</p><h3>Jewellery & jewels</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Gold-toned details, statement earrings, and delicate finds.</p>
             </button>
           </article>
-          <article class="collection-card" data-category="home" data-search="home decorations decor wall art cozy interior plants room">
+          <article class="collection-card" data-category="home" data-guide="guides/cosy-room-decor/" data-search="home decorations decor wall art cozy interior plants room">
             <button class="card-open" type="button" data-board="Home decorations" aria-label="Open Home decorations collection">
               <div class="card-art art-home"><span class="art-badge">HOME, SLOW HOME</span><span class="art-figure">🪴</span><span class="art-caption">a softer<br />place to land</span><span class="art-scribble">❋</span></div>
               <div class="card-info"><div><p class="card-kicker">HOME</p><h3>Home decorations</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
@@ -109,7 +136,7 @@
               <p class="card-desc">Festive decor, tiny traditions, and cheerful holiday details.</p>
             </button>
           </article>
-          <article class="collection-card" data-category="gifts" data-search="gifts ideas thoughtful presents birthday little surprises">
+          <article class="collection-card" data-category="gifts" data-guide="guides/thoughtful-gifts/" data-search="gifts ideas thoughtful presents birthday little surprises">
             <button class="card-open" type="button" data-board="Gifts" aria-label="Open Gifts collection">
               <div class="card-art art-gifts"><span class="art-badge">JUST BECAUSE</span><span class="art-figure">🎁</span><span class="art-caption">wrapped up<br />with love</span><span class="art-scribble">♡</span></div>
               <div class="card-info"><div><p class="card-kicker">GIFTS</p><h3>Thoughtful gifts</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
@@ -156,8 +183,8 @@
       <p class="card-kicker" id="dialog-category">COLLECTION</p>
       <h2 id="dialog-title">Collection</h2>
       <p id="dialog-description"></p>
-      <p class="dialog-note">These curated categories are a preview. Visit Pinterest to browse the complete boards and original Pins.</p>
-      <a class="button button-dark dialog-link" href="https://www.pinterest.com/simsimtae979/" target="_blank" rel="noreferrer">Browse on Pinterest <span aria-hidden="true">↗</span></a>
+      <a class="button button-dark guide-button dialog-guide" id="dialog-guide" hidden>Read the guide</a>
+      <a class="button button-dark dialog-link" id="dialog-pinterest" href="https://www.pinterest.com/simsimtae979/" target="_blank" rel="noreferrer">Browse on Pinterest</a>
     </dialog>
   </body>
 </html>

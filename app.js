@@ -5,6 +5,8 @@ const resultsNote = document.querySelector("#results-note");
 const emptyState = document.querySelector("#empty-state");
 const grid = document.querySelector("#collection-grid");
 const dialog = document.querySelector("#board-dialog");
+const dialogGuide = document.querySelector("#dialog-guide");
+const dialogPinterest = document.querySelector("#dialog-pinterest");
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 
@@ -66,6 +68,16 @@ document.querySelectorAll(".card-open").forEach((button) => {
     document.querySelector("#dialog-title").textContent = title;
     document.querySelector("#dialog-description").textContent = description;
     document.querySelector("#dialog-category").textContent = kicker;
+    const guide = card.dataset.guide;
+    dialogGuide.hidden = !guide;
+    if (guide) {
+      dialogGuide.href = guide;
+    } else {
+      dialogGuide.removeAttribute("href");
+    }
+    dialogPinterest.classList.toggle("dialog-secondary", Boolean(guide));
+    dialogPinterest.classList.toggle("button", !guide);
+    dialogPinterest.classList.toggle("button-dark", !guide);
     dialogArt.className = `dialog-art ${[...art.classList].find((name) => name.startsWith("art-"))}`;
     dialogArt.innerHTML = `<span class="dialog-emoji">${art.querySelector(".art-figure").textContent}</span>`;
     dialog.showModal();
