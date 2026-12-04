@@ -19,12 +19,12 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Sweetcharm home"><span class="wordmark-flower">✿</span> sweetcharm</a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="guides/">Guides</a>
         <a href="#collections">Collections</a>
         <a href="#about">About</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
     </header>
 
     <main id="top">
@@ -55,6 +55,16 @@
                 <p class="guide-label">Gifts</p>
                 <h3>5 thoughtful gifts that feel personal</h3>
                 <p>Make someone feel seen with a small gift built around something they already love.</p>
+              </div>
+            </a>
+          </article>
+          <article class="guide-tile">
+            <a href="guides/last-minute-gifts/">
+              <img src="guides/images/last-minute-gifts.webp" width="627" height="627" loading="lazy" alt="A floral mug, tea, and a knitted cloth in a kraft gift box" />
+              <div class="guide-tile-copy">
+                <p class="guide-label">Gifts</p>
+                <h3>5 last-minute gifts on a small budget</h3>
+                <p>Five easy gifts you can put together today with everyday supplies and one personal detail.</p>
               </div>
             </a>
           </article>
@@ -95,18 +105,24 @@
             <button class="filter-chip" type="button" data-filter="home" aria-pressed="false">Home & festive</button>
             <button class="filter-chip" type="button" data-filter="gifts" aria-pressed="false">Gifts</button>
             <button class="filter-chip" type="button" data-filter="fandom" aria-pressed="false">Anime & collectibles</button>
+            <button class="filter-chip" type="button" data-filter="beauty" aria-pressed="false">Beauty & care</button>
           </div>
           <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search collections</span><input id="collection-search" type="search" placeholder="Search ideas" autocomplete="off" /><kbd>/</kbd></label>
         </div>
 
         <p class="results-note" id="results-note" aria-live="polite"></p>
         <div class="collection-grid" id="collection-grid">
-          <article class="collection-card" data-category="fashion" data-search="winter dress fashion outfits cozy clothing style notes">
+          <article class="collection-card" data-category="fashion" data-board-url="https://www.pinterest.com/simsimtae979/winter-trendss/" data-search="winter dress fashion outfits cozy clothing style notes">
             <button class="card-open" type="button" data-board="Winter finds" aria-label="Open Winter finds collection">
               <div class="card-art art-winter"><span class="art-badge">STYLE NOTES</span><span class="art-figure">🧥</span><span class="art-caption">soft layers<br />& bright days</span><span class="art-scribble">✳</span></div>
               <div class="card-info"><div><p class="card-kicker">FASHION</p><h3>Winter finds</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Cozy layers, pretty dresses, and outfits for cooler days.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Start with a dress you own.</strong> Add tights, ankle boots, and a cardigan that ends near your waist.</li>
+              <li><strong>Repeat one colour.</strong> Match a scarf to a colour already in your trousers or shoes.</li>
+              <li><strong>Make room for movement.</strong> Try your coat over your thickest layer before choosing the rest of the outfit.</li>
+            </template>
           </article>
           <article class="collection-card" data-category="fashion" data-search="traditional festive clothes outfits embroidery ethnic wear">
             <button class="card-open" type="button" data-board="Traditionals" aria-label="Open Traditionals collection">
@@ -114,34 +130,59 @@
               <div class="card-info"><div><p class="card-kicker">FASHION</p><h3>Traditionals</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Colorful looks and graceful details for special moments.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Pull a colour from the embroidery.</strong> Repeat it in a hair ribbon, clutch, or small accessory.</li>
+              <li><strong>Choose one focal point.</strong> Pair a patterned dupatta with a solid kurta or turn that pairing around.</li>
+              <li><strong>Try tone on tone.</strong> Pair two shades of the same colour, then add one metallic detail.</li>
+            </template>
           </article>
-          <article class="collection-card" data-category="jewellery" data-guide="guides/everyday-jewellery/" data-search="jewellery jewels earrings necklaces gold accessories sparkle">
+          <article class="collection-card" data-category="jewellery" data-guide="guides/everyday-jewellery/" data-board-url="https://www.pinterest.com/simsimtae979/jewellery/" data-search="jewellery jewelry jewels earrings necklaces gold accessories sparkle">
             <button class="card-open" type="button" data-board="Jewellery" aria-label="Open Jewellery collection">
               <div class="card-art art-jewellery"><span class="art-badge">THE FINISHING TOUCH</span><span class="art-figure">💎</span><span class="art-caption">little things<br />that shine</span><span class="art-scribble">✧</span></div>
               <div class="card-info"><div><p class="card-kicker">JEWELLERY</p><h3>Jewellery & jewels</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Gold-toned details, statement earrings, and delicate finds.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Try one bold piece.</strong> Put textured hoops with a plain top and let the earrings set the tone.</li>
+              <li><strong>Check where a pendant falls.</strong> Try it with the actual neckline before adding a second chain.</li>
+              <li><strong>Repeat a shape.</strong> Match round studs to a ring with a curved band.</li>
+            </template>
           </article>
-          <article class="collection-card" data-category="home" data-guide="guides/cosy-room-decor/" data-search="home decorations decor wall art cozy interior plants room">
+          <article class="collection-card" data-category="home" data-guide="guides/cosy-room-decor/" data-board-url="https://www.pinterest.com/simsimtae979/home-decorations/" data-search="home decorations decor wall art cozy cosy interior plants room">
             <button class="card-open" type="button" data-board="Home decorations" aria-label="Open Home decorations collection">
               <div class="card-art art-home"><span class="art-badge">HOME, SLOW HOME</span><span class="art-figure">🪴</span><span class="art-caption">a softer<br />place to land</span><span class="art-scribble">❋</span></div>
               <div class="card-info"><div><p class="card-kicker">HOME</p><h3>Home decorations</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Warm corners, wall decor, and little ways to make a room yours.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Refresh one surface.</strong> Clear your bedside table, then put back a lamp, a small tray, and one object you like.</li>
+              <li><strong>Group postcards.</strong> Try three favourites side by side where you usually sit.</li>
+              <li><strong>Work with existing colour.</strong> Pull a shade from your bedding into a cushion or folded throw.</li>
+            </template>
           </article>
-          <article class="collection-card" data-category="home" data-search="christmas festive holidays wreath decorations lights seasonal">
+          <article class="collection-card" data-category="home" data-board-url="https://www.pinterest.com/simsimtae979/christmas/" data-search="christmas festive holidays wreath decorations lights seasonal">
             <button class="card-open" type="button" data-board="Christmas & festive" aria-label="Open Christmas and festive collection">
               <div class="card-art art-festive"><span class="art-badge">A SEASON TO CELEBRATE</span><span class="art-figure">🎄</span><span class="art-caption">lights on,<br />worries off</span><span class="art-scribble">✷</span></div>
               <div class="card-info"><div><p class="card-kicker">HOME & FESTIVE</p><h3>Christmas & festive</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Festive decor, tiny traditions, and cheerful holiday details.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Fold paper stars.</strong> Make three sizes from scrap paper and hang them together in a window.</li>
+              <li><strong>Dress up a tray.</strong> Cluster ornaments or pinecones around a battery-operated candle.</li>
+              <li><strong>Carry a colour through the room.</strong> Use the same ribbon on a jar, a wreath, and one wrapped gift.</li>
+            </template>
           </article>
-          <article class="collection-card" data-category="gifts" data-guide="guides/thoughtful-gifts/" data-search="gifts ideas thoughtful presents birthday little surprises">
+          <article class="collection-card" data-category="gifts" data-guide="guides/thoughtful-gifts/" data-board-url="https://www.pinterest.com/simsimtae979/gifts/" data-search="gifts ideas thoughtful presents birthday little surprises">
             <button class="card-open" type="button" data-board="Gifts" aria-label="Open Gifts collection">
               <div class="card-art art-gifts"><span class="art-badge">JUST BECAUSE</span><span class="art-figure">🎁</span><span class="art-caption">wrapped up<br />with love</span><span class="art-scribble">♡</span></div>
               <div class="card-info"><div><p class="card-kicker">GIFTS</p><h3>Thoughtful gifts</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Sweet surprises and little finds for people you love.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Make a pocket-sized memory.</strong> Put a photo and its story inside a small envelope.</li>
+              <li><strong>Pair two useful things.</strong> Tie a bookmark around a book or add their usual tea to a mug.</li>
+              <li><strong>Give them a choice.</strong> Offer two simple outings on a handmade card and let them pick.</li>
+            </template>
           </article>
           <article class="collection-card" data-category="fandom" data-search="anime figures collectibles action figure toys manga characters">
             <button class="card-open" type="button" data-board="Anime & action figures" aria-label="Open Anime and action figures collection">
@@ -149,6 +190,11 @@
               <div class="card-info"><div><p class="card-kicker">ANIME & COLLECTIBLES</p><h3>Anime & action figures</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Character figures, fandom favorites, and fun shelf ideas.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Raise the back row.</strong> Place two figures on a sturdy book so smaller ones stay visible.</li>
+              <li><strong>Build a scene.</strong> Group characters from the same story in one corner with a plain paper backdrop.</li>
+              <li><strong>Rotate the display.</strong> Pick one figure to feature each week and keep its space uncluttered.</li>
+            </template>
           </article>
           <article class="collection-card" data-category="beauty" data-search="mehendi mehndi henna designs hands beauty bridal patterns">
             <button class="card-open" type="button" data-board="Mehendi inspiration" aria-label="Open Mehendi inspiration collection">
@@ -156,13 +202,23 @@
               <div class="card-info"><div><p class="card-kicker">BEAUTY & ART</p><h3>Mehendi inspiration</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Mehendi patterns and henna details for celebrations.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Sketch a diagonal vine.</strong> Start at the wrist, then draw small paired leaves towards the index finger.</li>
+              <li><strong>Try a centred bloom.</strong> Draw five petals on scrap paper, then add a ring of dots around the edges.</li>
+              <li><strong>Leave some open space.</strong> Pair a small wrist motif with simple dotted finger borders.</li>
+            </template>
           </article>
-          <article class="collection-card" data-category="beauty" data-search="personal care self care beauty everyday wellness">
+          <article class="collection-card" data-category="beauty" data-board-url="https://www.pinterest.com/simsimtae979/personal-care/" data-search="personal care self care beauty everyday wellness">
             <button class="card-open" type="button" data-board="Personal care" aria-label="Open Personal care collection">
               <div class="card-art art-care"><span class="art-badge">A MOMENT FOR YOU</span><span class="art-figure">🫧</span><span class="art-caption">small rituals,<br />soft starts</span><span class="art-scribble">✿</span></div>
               <div class="card-info"><div><p class="card-kicker">PERSONAL CARE</p><h3>Everyday care</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
               <p class="card-desc">Simple self-care ideas and things for a slower day.</p>
             </button>
+            <template class="collection-ideas">
+              <li><strong>Set up tomorrow's essentials.</strong> Leave a comb, clean towel, and what you normally use in one easy spot.</li>
+              <li><strong>Choose a five-minute reset.</strong> Put your phone down and make a warm drink or tidy one small surface.</li>
+              <li><strong>Make time for one familiar thing.</strong> Put on a favourite playlist while you get ready.</li>
+            </template>
           </article>
         </div>
         <div class="empty-state" id="empty-state" hidden><span>✿</span><h3>No collections found</h3><p>Try another search or choose a different category.</p><button class="text-link reset-search" type="button">Show all collections</button></div>
@@ -179,12 +235,14 @@
 
     <dialog class="board-dialog" id="board-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Close collection">×</button>
-      <div class="dialog-art" id="dialog-art"><span>✿</span></div>
+      <div class="dialog-art" id="dialog-art" aria-hidden="true"><span>✿</span></div>
       <p class="card-kicker" id="dialog-category">COLLECTION</p>
       <h2 id="dialog-title">Collection</h2>
       <p id="dialog-description"></p>
+      <h3 class="dialog-ideas-title">Ideas to try</h3>
+      <ul class="dialog-ideas" id="dialog-ideas"></ul>
       <a class="button button-dark guide-button dialog-guide" id="dialog-guide" hidden>Read the guide</a>
-      <a class="button button-dark dialog-link" id="dialog-pinterest" href="https://www.pinterest.com/simsimtae979/" target="_blank" rel="noreferrer">Browse on Pinterest</a>
+      <a class="dialog-board" id="dialog-board" target="_blank" rel="noreferrer" hidden>See this board on Pinterest</a>
     </dialog>
   </body>
 </html>
